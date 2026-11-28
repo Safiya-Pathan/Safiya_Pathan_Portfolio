@@ -7,7 +7,7 @@
   --glass: rgba(30, 21, 42, 0.58);
   --glass-strong: rgba(24, 17, 34, 0.82);
   --line: rgba(255, 255, 255, 0.12);
-  --serif: 'Cormorant Garamond', Georgia, serif;
+  --serif: 'Instrument Serif', Georgia, serif;
   --sans: 'Inter', system-ui, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
