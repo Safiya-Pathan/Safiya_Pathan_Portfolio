@@ -309,3 +309,37 @@ html:has(.text-version), body:has(.text-version) { background: #fbf7f3; }
 .site { cursor: zoom-out; }
 .site-section > *, .site-hero > *, .site-foot > * { cursor: auto; }
 .site a, .site button { cursor: pointer; }
+
+/* ---------- phones: menu, stop buttons, touch ---------- */
+.menu-btn { display: none !important; }
+.phone-menu {
+  position: absolute; top: 64px; right: 12px; left: 12px; display: grid; gap: 2px; padding: 10px; border-radius: 18px;
+  background: var(--glass-strong); pointer-events: auto;
+}
+.phone-menu .status { display: inline-flex !important; padding: 8px 12px 10px; margin: 0; }
+.phone-menu button, .phone-menu a {
+  display: flex; align-items: center; justify-content: space-between; padding: 14px 12px; border-radius: 12px;
+  font-size: 16px; color: var(--ink); text-decoration: none;
+}
+.phone-menu button:active, .phone-menu a:active { background: rgba(255, 255, 255, 0.08); }
+.caption-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.step-btns { display: inline-flex; gap: 6px; }
+.step { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); color: var(--ink); }
+.step:hover { background: rgba(255, 255, 255, 0.08); }
+.step:disabled { opacity: 0.35; cursor: default; }
+@media (hover: none) { kbd { display: none; } }
+@media (max-width: 760px) {
+  .menu-btn { display: grid !important; place-items: center; width: 40px; height: 40px; padding: 0 !important; border-radius: 50% !important; border: 1px solid var(--line) !important; background: rgba(20, 14, 30, 0.45); }
+  .top-links { gap: 6px; }
+  .rail { display: none; }
+  .picker-btn { padding: 7px 10px !important; font-size: 12px !important; }
+  .intro { bottom: 6vh; }
+  .intro h1 { font-size: 48px; }
+  .intro .kicker { font-size: 10px; }
+  .caption { padding: 16px 18px; }
+  .caption h2 { font-size: 24px; }
+}
+@media (max-width: 380px) {
+  .picker-btn { font-size: 0 !important; gap: 4px; }
+  .picker-btn .ico:first-child { width: 17px; height: 17px; }
+}

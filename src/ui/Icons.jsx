@@ -108,3 +108,14 @@ export const Snowflake = (p) => (
     <path d="M9.5 4.5L12 6.5l2.5-2M9.5 19.5L12 17.5l2.5 2M4.6 10.4l2.9.5-.8 2.9M19.4 13.6l-2.9-.5.8-2.9M6.7 10.1l.8 2.9M17.3 13.9l-.8-2.9" />
   </Svg>
 );
+
+export const Menu = (p) => (
+  <Svg {...p}>
+    <path d="M4 7h16M4 12h16M4 17h16" />
+  </Svg>
+);
+export const Close = (p) => (
+  <Svg {...p}>
+    <path d="M6 6l12 12M18 6L6 18" />
+  </Svg>
+);

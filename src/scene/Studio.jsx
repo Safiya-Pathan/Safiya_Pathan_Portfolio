@@ -74,6 +74,21 @@ function CameraRig() {
       // a little look-around with the pointer
       pos.current.x += state.pointer.x * 0.14;
       pos.current.y += state.pointer.y * 0.07;
+      // tall phone screens: step back from the subject so the room isn't cropped to a sliver
+      const aspect = state.size.width / state.size.height;
+      if (aspect < 1.2) {
+        const k = Math.min(1.45, 1 + (1.2 - aspect) * 0.6);
+        pos.current.sub(target.current).multiplyScalar(k).add(target.current);
+        pos.current.z = Math.min(pos.current.z, 4.55); // stay inside the room
+      }
+    }
+
+    // keep roughly the same side-to-side view on narrow screens by widening the lens
+    const aspect = state.size.width / state.size.height;
+    const fov = THREE.MathUtils.clamp((2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(31)) / aspect) * 180) / Math.PI, 40, 72);
+    if (Math.abs(camera.fov - fov) > 0.1) {
+      camera.fov = fov;
+      camera.updateProjectionMatrix();
     }
 
     if (reduced) {

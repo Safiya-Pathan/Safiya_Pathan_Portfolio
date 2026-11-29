@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { boldResume } from './Bold.jsx';
-import { ChevronDown, ChevronRight, Sun, CloudSun, Sunset, Moon, MoonStars, Flower, Rain, Leaf, Snowflake } from './Icons.jsx';
+import { ChevronDown, ChevronLeft, ChevronRight, Menu, Close, Sun, CloudSun, Sunset, Moon, MoonStars, Flower, Rain, Leaf, Snowflake } from './Icons.jsx';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useProgress } from '@react-three/drei';
 import { STOPS, progressForStop, stopIndexForProgress } from '../stops.js';
@@ -18,6 +18,8 @@ const HINTS = {
   memories: 'The people, the cats and the little things.',
   drawer: 'RESUME in the top drawer. Say hello.'
 };
+
+const TOUCH = typeof window !== 'undefined' && window.matchMedia?.('(hover: none)').matches;
 
 export function scrollToStop(i, smooth = true) {
   const reduced = useStudio.getState().reduced;
@@ -121,7 +123,7 @@ function Intro() {
             <button className="btn primary" onClick={() => scrollToStop(1)}>Step inside <ChevronDown size={16} /></button>
             <a className="btn" href={profile.resume} target="_blank" rel="noreferrer"><strong>RESUME</strong></a>
           </div>
-          <p className="scroll-hint">Scroll to walk through the studio · hover anything</p>
+          <p className="scroll-hint">Scroll to walk through the studio · {TOUCH ? 'tap' : 'hover'} anything</p>
         </motion.section>
       )}
     </AnimatePresence>
@@ -149,9 +151,15 @@ function Caption() {
           </span>
           <h2>{boldResume(s.label)}</h2>
           <p>{boldResume(HINTS[s.id])}</p>
-          <button className="btn primary small" onClick={() => setFocus(s.focus)}>
-            Open <ChevronRight size={15} />
-          </button>
+          <div className="caption-actions">
+            <button className="btn primary small" onClick={() => setFocus(s.focus)}>
+              Open <ChevronRight size={15} />
+            </button>
+            <span className="step-btns">
+              <button className="step" onClick={() => scrollToStop(stop - 1)} aria-label="Previous stop"><ChevronLeft size={18} /></button>
+              <button className="step" onClick={() => scrollToStop(Math.min(STOPS.length - 1, stop + 1))} aria-label="Next stop" disabled={stop === STOPS.length - 1}><ChevronRight size={18} /></button>
+            </span>
+          </div>
         </motion.div>
       )}
     </AnimatePresence>
@@ -211,6 +219,11 @@ function TopBar() {
   const setTime = useStudio((s) => s.setTime);
   const setSeason = useStudio((s) => s.setSeason);
   const inSite = useStudio((s) => s.inSite);
+  const [menu, setMenu] = useState(false);
+  const go = (fn) => () => {
+    setMenu(false);
+    fn();
+  };
   return (
     <header className={inSite ? 'topbar solid' : 'topbar'}>
       <div className="brand">
@@ -227,7 +240,22 @@ function TopBar() {
         <button onClick={() => scrollToSection('work')}>Work</button>
         <a href={profile.resume} target="_blank" rel="noreferrer"><strong>RESUME</strong></a>
         <button onClick={() => scrollToSection('contact')}>Contact</button>
+        <button className="menu-btn" onClick={() => setMenu((m) => !m)} aria-expanded={menu} aria-label={menu ? 'Close menu' : 'Open menu'}>
+          {menu ? <Close size={20} /> : <Menu size={20} />}
+        </button>
       </nav>
+      <AnimatePresence>
+        {menu && (
+          <motion.nav className="phone-menu glass" aria-label="Menu" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.2 }}>
+            <span className="status"><i />{profile.status}</span>
+            <button onClick={go(() => scrollToSection('about'))}>About <ChevronRight size={16} /></button>
+            <button onClick={go(() => scrollToSection('work'))}>Work <ChevronRight size={16} /></button>
+            <a href={profile.resume} target="_blank" rel="noreferrer" onClick={() => setMenu(false)}><strong>RESUME</strong> <ChevronRight size={16} /></a>
+            <button onClick={go(() => scrollToSection('contact'))}>Contact <ChevronRight size={16} /></button>
+            <a href="./portfolio.html">Formal portfolio <ChevronRight size={16} /></a>
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

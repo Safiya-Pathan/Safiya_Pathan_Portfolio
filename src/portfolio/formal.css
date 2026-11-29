@@ -136,3 +136,15 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 .f-link:hover .ico { transform: translate(1px, -1px); }
 .f-foot a:hover .ico { transform: translateX(2px); }
 .f-back:hover .ico { transform: translateX(-2px); transition: transform 0.25s; }
+
+/* phones: section links as a swipeable row under the header */
+@media (max-width: 860px) {
+  .f-top { flex-wrap: wrap; row-gap: 8px; padding-bottom: 10px; }
+  .f-top nav {
+    display: flex; order: 3; width: 100%; margin: 0; overflow-x: auto; gap: 4px; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+  }
+  .f-top nav::-webkit-scrollbar { display: none; }
+  .f-top nav a { flex-shrink: 0; padding: 6px 12px; }
+  html { scroll-padding-top: 118px; }
+}
